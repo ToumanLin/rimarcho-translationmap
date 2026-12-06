@@ -1,0 +1,40 @@
+name: rebuild
+
+# Every Monday, and by hand: rebuild translationmap.json from RimSort's steamDB with
+# RimArcho's generator, and commit it when the map changed.
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ToumanLin/RimArcho
+          path: rimarcho
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: rimarcho/go.mod
+          cache-dependency-path: rimarcho/go.sum
+      - name: Build the map
+        working-directory: rimarcho
+        run: CGO_ENABLED=0 go run ./scripts/translationmap -out "$GITHUB_WORKSPACE/translationmap.json.new"
+      - name: Commit when the map changed
+        run: |
+          # "generated" changes on every run: compare everything else
+          if jq -S 'del(.generated)' translationmap.json > old.json && jq -S 'del(.generated)' translationmap.json.new > new.json && cmp -s old.json new.json; then
+            echo "unchanged"; rm translationmap.json.new; exit 0
+          fi
+          mv translationmap.json.new translationmap.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add translationmap.json
+          git commit -m "Rebuild the map ($(jq -r .generated translationmap.json))"
+          git push
