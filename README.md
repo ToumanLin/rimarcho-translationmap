@@ -4,12 +4,15 @@ Which Steam Workshop items are translation packs for which RimWorld Mods, per la
 
 `translationmap.json` is rebuilt every week from [RimSort's Steam Workshop Database](https://github.com/RimSort/Steam-Workshop-Database) (CC0) by `scripts/translationmap` in the RimArcho repository: the same rules RimArcho applies on a player's machine. Nothing is asked of Steam to build it.
 
+The Steam Workshop Mod Archo Monitor carries a copy as `Corpus/translationmap.json.gz` (gzip, same format), for players who cannot reach GitHub.
+
 ## Format (version 1)
 
 ```json
 {
   "version": 1,
   "generated": "2026-12-06T12:16:48Z",
+  "steamdb": 1790337009,
   "source": "https://raw.githubusercontent.com/RimSort/Steam-Workshop-Database/main/steamDB.json",
   "counts": { "chinesesimplified": 4117, "...": 0 },
   "langs": { "<language>": { "<Mod Workshop ID>": ["<pack Workshop ID>", "..."] } },
@@ -19,6 +22,7 @@ Which Steam Workshop items are translation packs for which RimWorld Mods, per la
 
 - **Language keys** are RimWorld's language folder names in lower case (`chinesesimplified`, `japanese`, `russian`, `english` …).
 - **Packs** are listed oldest Workshop ID first. They are not ranked: rank them by subscribers if you want one.
+- **`steamdb`** is the `version` (a Unix time) of the steamDB the map was built from: of two copies, the one with the higher number is newer.
 - **`counts`** is the number of Mods with at least one pack, per language.
 
 ## How an item counts as a pack
