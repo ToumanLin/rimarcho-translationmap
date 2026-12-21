@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-14T19:09:01Z",
+ "generated": "2026-12-21T10:30:36Z",
  "steamdb": 1790337009,
  "source": "https://raw.githubusercontent.com/RimSort/Steam-Workshop-Database/main/steamDB.json; bundles: https://raw.githubusercontent.com/RimWorldKorea/RMK/main/LoadFolders.xml",
  "counts": {
@@ -15,7 +15,7 @@
   "hungarian": 1,
   "italian": 4,
   "japanese": 654,
-  "korean": 3291,
+  "korean": 3295,
   "polish": 220,
   "portuguese": 28,
   "portuguesebrazilian": 33,
@@ -41968,6 +41968,9 @@
    "3835407918": [
     "3079466972"
    ],
+   "3835512735": [
+    "3079466972"
+   ],
    "3835975372": [
     "3079466972"
    ],
@@ -42074,6 +42077,15 @@
     "3079466972"
    ],
    "3851584716": [
+    "3079466972"
+   ],
+   "3851653350": [
+    "3079466972"
+   ],
+   "3853723758": [
+    "3079466972"
+   ],
+   "3855414448": [
     "3079466972"
    ],
    "704181221": [
